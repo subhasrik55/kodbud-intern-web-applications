@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google Homepage Clone</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+      background:white;
+    }
+
+    /* HEADER */
+
+    header{
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      padding:15px 30px;
+      gap:20px;
+      font-size:14px;
+    }
+
+    header a{
+      text-decoration:none;
+      color:#333;
+    }
+
+    header a:hover{
+      text-decoration:underline;
+    }
+
+    .profile{
+      width:35px;
+      height:35px;
+      background:#4285f4;
+      color:white;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    /* MAIN CONTENT */
+
+    .main{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      margin-top:-80px;
+    }
+
+    /* GOOGLE LOGO */
+
+    .logo{
+      font-size:90px;
+      font-weight:bold;
+      margin-bottom:30px;
+    }
+
+    .blue{ color:#4285F4; }
+    .red{ color:#EA4335; }
+    .yellow{ color:#FBBC05; }
+    .green{ color:#34A853; }
+
+    /* SEARCH BAR */
+
+    .search-box{
+      width:100%;
+      max-width:600px;
+      border:1px solid #dcdcdc;
+      border-radius:30px;
+      padding:12px 20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      box-shadow:0 1px 6px rgba(32,33,36,0.1);
+    }
+
+    .search-box:hover{
+      box-shadow:0 1px 10px rgba(32,33,36,0.2);
+    }
+
+    .search-box input{
+      width:100%;
+      border:none;
+      outline:none;
+      font-size:16px;
+    }
+
+    .search-icon{
+      color:gray;
+      font-size:18px;
+    }
+
+    /* BUTTONS */
+
+    .buttons{
+      margin-top:30px;
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .buttons button{
+      padding:10px 20px;
+      border:none;
+      background:#f8f9fa;
+      border:1px solid #f8f9fa;
+      border-radius:4px;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .buttons button:hover{
+      border:1px solid #dadce0;
+      box-shadow:0 1px 1px rgba(0,0,0,0.1);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#f2f2f2;
+      padding:15px 30px;
+      font-size:14px;
+      color:#555;
+    }
+
+    .footer-links{
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .footer-links div{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a{
+      text-decoration:none;
+      color:#555;
+    }
+
+    .footer-links a:hover{
+      text-decoration:underline;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .logo{
+        font-size:60px;
+      }
+
+      .search-box{
+        max-width:90%;
+      }
+
+      header{
+        padding:15px;
+      }
+
+      footer{
+        text-align:center;
+      }
+
+      .footer-links{
+        flex-direction:column;
+        align-items:center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <a href="#">Gmail</a>
+    <a href="#">Images</a>
+
+    <div class="profile">
+      S
+    </div>
+  </header>
+
+  <!-- MAIN -->
+
+  <section class="main">
+
+    <!-- GOOGLE LOGO -->
+
+    <div class="logo">
+      <span class="blue">G</span>
+      <span class="red">o</span>
+      <span class="yellow">o</span>
+      <span class="blue">g</span>
+      <span class="green">l</span>
+      <span class="red">e</span>
+    </div>
+
+    <!-- SEARCH BAR -->
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+
+      <input type="text" placeholder="Search Google or type a URL">
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+      <button>Google Search</button>
+      <button>I'm Feeling Lucky</button>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>India</p>
+
+    <div class="footer-links">
+
+      <div>
+        <a href="#">About</a>
+        <a href="#">Advertising</a>
+        <a href="#">Business</a>
+        <a href="#">How Search Works</a>
+      </div>
+
+      <div>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Settings</a>
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

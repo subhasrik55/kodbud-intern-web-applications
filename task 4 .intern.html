@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Form</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(to right, #4facfe, #00f2fe);
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .form-container{
+      background:white;
+      padding:35px;
+      width:100%;
+      max-width:500px;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .form-container h2{
+      text-align:center;
+      margin-bottom:25px;
+      color:#333;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+      color:#444;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      font-size:15px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus,
+    textarea:focus{
+      border-color:#4facfe;
+      box-shadow:0 0 5px rgba(79,172,254,0.5);
+    }
+
+    textarea{
+      resize:none;
+      height:120px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      background:#4facfe;
+      color:white;
+      font-size:16px;
+      border-radius:6px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#008cdd;
+    }
+
+    .error{
+      color:red;
+      font-size:14px;
+      margin-top:5px;
+    }
+
+    .success{
+      color:green;
+      text-align:center;
+      margin-top:15px;
+      font-weight:bold;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:600px){
+
+      .form-container{
+        padding:25px;
+      }
+
+      .form-container h2{
+        font-size:24px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+
+    <h2>Job Application Form</h2>
+
+    <form id="applicationForm">
+
+      <!-- NAME -->
+
+      <div class="input-group">
+        <label for="name">Full Name</label>
+
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <!-- EMAIL -->
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+
+        <input type="text" id="email" placeholder="Enter your email">
+
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <!-- PHONE -->
+
+      <div class="input-group">
+        <label for="phone">Phone Number</label>
+
+        <input type="text" id="phone" placeholder="Enter your phone number">
+
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <!-- MESSAGE -->
+
+      <div class="input-group">
+        <label for="message">Message</label>
+
+        <textarea id="message" placeholder="Write your message"></textarea>
+
+        <div class="error" id="messageError"></div>
+      </div>
+
+      <button type="submit">Submit Application</button>
+
+      <div class="success" id="successMessage"></div>
+
+    </form>
+
+  </div>
+
+  <script>
+
+    const form = document.getElementById("applicationForm");
+
+    form.addEventListener("submit", function(event){
+
+      event.preventDefault();
+
+      // INPUT VALUES
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // ERROR ELEMENTS
+
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const phoneError = document.getElementById("phoneError");
+      const messageError = document.getElementById("messageError");
+      const successMessage = document.getElementById("successMessage");
+
+      // CLEAR PREVIOUS ERRORS
+
+      nameError.textContent = "";
+      emailError.textContent = "";
+      phoneError.textContent = "";
+      messageError.textContent = "";
+      successMessage.textContent = "";
+
+      let isValid = true;
+
+      // NAME VALIDATION
+
+      if(name === ""){
+        nameError.textContent = "Name is required";
+        isValid = false;
+      }
+
+      // EMAIL VALIDATION
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if(email === ""){
+        emailError.textContent = "Email is required";
+        isValid = false;
+      }
+      else if(!email.match(emailPattern)){
+        emailError.textContent = "Enter a valid email address";
+        isValid = false;
+      }
+
+      // PHONE VALIDATION
+
+      const phonePattern = /^[0-9]{10}$/;
+
+      if(phone === ""){
+        phoneError.textContent = "Phone number is required";
+        isValid = false;
+      }
+      else if(!phone.match(phonePattern)){
+        phoneError.textContent = "Enter a valid 10-digit phone number";
+        isValid = false;
+      }
+
+      // MESSAGE VALIDATION
+
+      if(message === ""){
+        messageError.textContent = "Message cannot be empty";
+        isValid = false;
+      }
+
+      // SUCCESS MESSAGE
+
+      if(isValid){
+        successMessage.textContent = "Application submitted successfully!";
+        form.reset();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

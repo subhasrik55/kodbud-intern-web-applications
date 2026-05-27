@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaTech Landing Page</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      line-height:1.6;
+      background:#f4f7fb;
+      color:#333;
+    }
+
+    /* HEADER */
+    header{
+      background:linear-gradient(to right, #4a90e2, #6a5acd);
+      color:white;
+      padding:20px 10%;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:20px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+    }
+
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:60px 0;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:280px;
+    }
+
+    .hero-text h1{
+      font-size:48px;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      margin-bottom:20px;
+      font-size:18px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:white;
+      color:#4a90e2;
+      padding:12px 25px;
+      border-radius:5px;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .hero-image{
+      flex:1;
+      min-width:280px;
+      text-align:center;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:400px;
+    }
+
+    /* FEATURES */
+    .features{
+      padding:60px 10%;
+      background:white;
+      text-align:center;
+    }
+
+    .features h2{
+      margin-bottom:40px;
+      font-size:36px;
+    }
+
+    .feature-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .feature-box{
+      background:#f4f7fb;
+      padding:30px;
+      border-radius:10px;
+      transition:0.3s;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-5px);
+    }
+
+    .feature-box h3{
+      margin-bottom:15px;
+      color:#4a90e2;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials{
+      padding:60px 10%;
+      text-align:center;
+      background:#eef2ff;
+    }
+
+    .testimonials h2{
+      margin-bottom:40px;
+      font-size:36px;
+    }
+
+    .testimonial-container{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .testimonial{
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      width:300px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .testimonial p{
+      margin-bottom:15px;
+      font-style:italic;
+    }
+
+    .testimonial h4{
+      color:#4a90e2;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#222;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media(max-width:768px){
+
+      .hero-text h1{
+        font-size:36px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-direction:column;
+        align-items:center;
+      }
+
+      .hero{
+        text-align:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">NovaTech</div>
+
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Innovative Solutions for Modern Businesses</h1>
+        <p>
+          NovaTech helps startups grow with smart digital tools,
+          cloud solutions, and AI-powered services.
+        </p>
+
+        <a href="#" class="btn">Get Started</a>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Startup Image">
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2>Our Features</h2>
+
+    <div class="feature-container">
+
+      <div class="feature-box">
+        <h3>Fast Performance</h3>
+        <p>
+          Experience lightning-fast speed with optimized cloud services.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <h3>Secure Platform</h3>
+        <p>
+          Advanced security systems keep your data protected at all times.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <h3>AI Automation</h3>
+        <p>
+          Automate business tasks using intelligent AI-based solutions.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <h2>What Our Clients Say</h2>
+
+    <div class="testimonial-container">
+
+      <div class="testimonial">
+        <p>
+          "NovaTech transformed our workflow and increased productivity."
+        </p>
+        <h4>- Sarah Johnson</h4>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          "Excellent support and user-friendly services for startups."
+        </p>
+        <h4>- David Lee</h4>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          "Their AI tools helped us save both time and money."
+        </p>
+        <h4>- Priya Sharma</h4>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 NovaTech. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
